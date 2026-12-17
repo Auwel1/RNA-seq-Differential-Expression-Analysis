@@ -40,13 +40,14 @@ Above, you can see the Metadata extracted from the Airway dataset. This table co
 Now that we extracted the Airway dataset properly, we can check the quality of our data.
 Below this paragraph, you can observe a table containing a summary of what we will find in our count dataframe.
 
- sample     library_size detected_genes median_count abs_count
- SRR1039508     20637971          24633            0 0.6131570
- SRR1039509     18809481          24527            0 0.6148217
- SRR1039512     25348649          25699            0 0.5964163
- SRR1039513     15163415          23124            0 0.6368548
- SRR1039516     24448408          25508            0 0.5994158
- SRR1039517     30818215          25998            0 0.5917207
- SRR1039520     19126151          24662            0 0.6127016
- SRR1039521     21164133          23991            0 0.6232392
+ | sample     | library_size | detected_genes | median_count | Abs_count |
+ | ---------- | ------------ | -------------- | ------------ | --------- |
+ | SRR1039508 |    20637971  |        24633   |         0    | 0.6131570 |
+ | SRR1039509 |    18809481  |        24527   |         0    | 0.6148217 |
+ | SRR1039512 |    25348649  |        25699   |         0    | 0.5964163 |
+ | SRR1039513 |    15163415  |        23124   |         0    | 0.6368548 |
+ | SRR1039516 |    24448408  |        25508   |         0    | 0.5994158 |
+ | SRR1039517 |    30818215  |        25998   |         0    | 0.5917207 |
+ | SRR1039520 |    19126151  |        24662   |         0    | 0.6127016 |
+ | SRR1039521 |    21164133  |        23991   |         0    | 0.6232392 |
 

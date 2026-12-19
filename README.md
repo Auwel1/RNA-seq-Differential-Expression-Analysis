@@ -66,7 +66,7 @@ To achieve our goal we will use a DESeq2 object "dds" (DESeqDataSet) composed of
 
 This function is a generalized linear model and DESeq2 use it with a negative binomial distribution represented by the following formula : 
 
-*** $$\[K_{ij} \sim NB(\mu_{ij},\alpha_i)\]$$ ***
+ $$\[K_{ij} \sim NB(\mu_{ij},\alpha_i)\]$$ 
 
 where :  
 - $$\(K_{ij}\)$$ : is the number of counts observed for a gene *i* in the sample *j*
@@ -75,7 +75,7 @@ where :
 
 The relation between this variables and the mean value is :
 
-$$\[\boxed{\log(\mu_{ij}) =\log(s_j) + \beta_{i,0} + \beta_{i,cell} + \beta_{i,dex}}\]$$
+$$\\boxed{\log(\mu_{ij}) =\log(s_j) + \beta_{i,0} + \beta_{i,cell} + \beta_{i,dex}}\$$
 
 $$log(s_j)$$ represents the normalization factor associated with the sequencing depth of the sample.
 The coefficients $$\(\beta\)$$ represent the effects estimated by the model.

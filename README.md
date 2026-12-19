@@ -20,7 +20,7 @@ Source : http://www.ncbi.nlm.nih.gov/pubmed/24926665
 the data extraction has been performed using the R script "01_import_data". This script performs a first check and exports the counts and metadata in 2 csv files. 
 The counts represents the number of hits for a specific cDNA (from RNA fragment reverse transcription) over a genome.
 
-The data integrity is then verifid using a simple python script ("01_validate_data"). This script verifies that no data is missing or was incorrectly written during the exctract and export.
+The data integrity is then verifid using a simple python script ("01_validate_data.R"). This script verifies that no data is missing or was incorrectly written during the exctract and export. The counts data will not be processed as the DESeq2 method already estimate normalization factors and the dispersion from it.
 
 |            | samplename | cell    | dex   | albut | Run          | avgLength | Experiment   | Sample    | BioSample    |
 |  -------   | ---------- | ------  | ----- | ------| ------------ | ---       |  ---------   | --------- | -----------  |
@@ -51,3 +51,31 @@ Below this paragraph, you can observe a table containing a summary of what we wi
  | SRR1039520 |    19126151  |        24662   |         0    | 0.6127016 |
  | SRR1039521 |    21164133  |        23991   |         0    | 0.6232392 |
 
+No tendancy can be seen between the treated/untreated library sizes and the number of detected genes.
+The median count is setted up to 0 because we have no hit for more than the half of the genome in each case (cf. Abs_count). 
+
+### VST and PCA 
+
+Raw counts have a mean-variance relationship: highly expressed genes generally have higher variance. 
+The VST (variance stabilizing transformation) transformation of DESeq2 is designed to make variances more comparable for exploration and graphics. It does'nt replaces raw counts in the DESeq2 model.
+
+The VST and PCA were performed by our second R script "02_quality_control.R".
+This script will define the untrt (untreated) condition as reference to observe if any significant difference can be observed between treated and untreated transcriptome. 
+
+To achieve our goal we will use a DESeq2 object "dds" (DESeqDataSet) composed of the count data, metadata and a statistical function named "design" defined in the script as *desgin = ~cell + dex* 
+
+This function is a generalized linear model and DESeq2 use it with a negative binomial distribution represented by the following formula : 
+
+***\[K_{ij} \sim NB(\mu_{ij},\alpha_i)\]***
+
+where :  
+- \(K_{ij}\) : is the number of counts observed for a gene *i* in the sample *j*
+- \(\mu_{ij}\) : the mean number of expected counts
+- \(\alpha_i\) : gene dependant dispersion
+
+The relation between this variables and the mean value is :
+
+\[\boxed{\log(\mu_{ij}) =\log(s_j) + \beta_{i,0} + \beta_{i,cell} + \beta_{i,dex}}\]
+
+log(s_j) represents the normalization factor associated with the sequencing depth of the sample.
+The coefficients \(\beta\) represent the effects estimated by the model.
